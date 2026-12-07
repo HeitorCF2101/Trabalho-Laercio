@@ -8,7 +8,7 @@
 #include "include/contarRegistrosAtivos.h"
 
 static const char* arquivoTestes = "dados/dadosTeste.bin";
-//static const char* caminhoArquivoDados = "dados/dados.bin";
+static const char* arquivoDados = "dados/dados.bin";
 
 void menu(){
     const char* title = "\n------------Sistema de Cadastro de Médicos------------\n";
@@ -49,7 +49,7 @@ void menu(){
             printf("\tTelefone: ");
             scanf(" %12[^\n]", novoRegistro->telefone);
 
-            escreverRegistro(arquivoTestes, novoRegistro, 1);
+            escreverRegistro(arquivoDados, novoRegistro, 1);
         }
 
     }
