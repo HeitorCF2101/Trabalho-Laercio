@@ -12,7 +12,7 @@ static const char* arquivoTestes = "dados/dadosTeste.bin";
 
 void menu(){
     const char* title = "\n------------Sistema de Cadastro de Médicos------------\n";
-    const char* options = "| 1. criar novo registro | 2. procurar um registro | 3. |\n";
+    const char* options = "| 1. criar novo registro | 2. procurar um registro | 3. atualizar registro | 4. gerar relatório |\n";
 
     int entrada = 10;
 
@@ -48,6 +48,8 @@ void menu(){
             scanf(" %20[^\n]", novoRegistro->especialidade);
             printf("\tTelefone: ");
             scanf(" %12[^\n]", novoRegistro->telefone);
+
+            escreverRegistro(arquivoTestes, novoRegistro, 1);
         }
 
     }
