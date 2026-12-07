@@ -1,30 +1,53 @@
-CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 CPPFLAGS = -I.
 
 BIN_DIR = bin
-TARGET = app
-OBJECTS = $(BIN_DIR)/main.o $(BIN_DIR)/fileFunctions.o $(BIN_DIR)/contarRegistrosAtivos.o
+SOURCES = main.c src/fileFunctions.c src/contarRegistrosAtivos.c
+HEADERS = $(wildcard include/*.h)
+PLATFORM ?= $(if $(filter Windows_NT,$(OS)),windows,linux)
 
-.PHONY: all clean
+ifeq ($(OS),Windows_NT)
+MKDIR = if not exist "$(@D)" mkdir "$(@D)"
+RM = del /Q /F
+else
+MKDIR = mkdir -p "$(@D)"
+RM = rm -f
+endif
+
+ifeq ($(PLATFORM),windows)
+ifeq ($(OS),Windows_NT)
+CC = gcc
+else
+CC = x86_64-w64-mingw32-gcc
+endif
+EXE_EXT = .exe
+else ifeq ($(PLATFORM),linux)
+CC = gcc
+EXE_EXT =
+else
+$(error PLATFORM deve ser linux ou windows)
+endif
+
+TARGET = $(BIN_DIR)/$(PLATFORM)/app$(EXE_EXT)
+OBJECTS = $(patsubst %.c,$(BIN_DIR)/$(PLATFORM)/%.o,$(SOURCES))
+
+.PHONY: all linux windows clean
 
 all: $(TARGET)
+
+linux:
+	$(MAKE) PLATFORM=linux all
+
+windows:
+	$(MAKE) PLATFORM=windows all
 
 $(TARGET): $(OBJECTS)
 	$(CC) $(CFLAGS) $^ -o $@
 
-$(BIN_DIR):
-	mkdir -p $@
-
-$(BIN_DIR)/main.o: main.c include/fileFunction.h include/tipos.h | $(BIN_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
-
-$(BIN_DIR)/fileFunctions.o: src/fileFunctions.c include/fileFunction.h include/tipos.h | $(BIN_DIR)
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
-
-$(BIN_DIR)/contarRegistrosAtivos.o: src/contarRegistrosAtivos.c include/contarRegistrosAtivos.h include/tipos.h | $(BIN_DIR)
+$(BIN_DIR)/$(PLATFORM)/%.o: %.c $(HEADERS)
+	$(MKDIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(TARGET) $(OBJECTS)
+	$(RM) $(TARGET) $(OBJECTS)
 
