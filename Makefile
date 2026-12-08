@@ -2,7 +2,7 @@ CFLAGS = -Wall -Wextra -Werror
 CPPFLAGS = -I.
 
 BIN_DIR = bin
-SOURCES = main.c src/fileFunctions.c src/contarRegistrosAtivos.c src/funcaoValidarData.c src/funcoesListagem.c
+SOURCES = main.c src/fileFunctions.c src/contarRegistrosAtivos.c src/funcaoValidarData.c src/funcoesListagem.c funcoesArthur.c
 HEADERS = $(wildcard include/*.h)
 PLATFORM ?= $(if $(filter Windows_NT,$(OS)),windows,linux)
 

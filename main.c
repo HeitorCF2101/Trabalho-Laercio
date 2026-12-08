@@ -6,6 +6,7 @@
 #include "include/fileFunction.h"
 #include "include/tipos.h"
 #include "include/contarRegistrosAtivos.h"
+#include "include/funcoesArthur.h"
 
 static const char* arquivoTestes = "dados/dadosTeste.bin";
 static const char* arquivoDados = "dados/dados.bin";
@@ -66,11 +67,13 @@ void menu(){
         else if(entrada == 3){
             system("clear");
             printf("\nAtualizar Registro:\n");
+            atualizarMedico();
         }
 
         else if(entrada == 4){
             system("clear");
             printf("\nGerar Relatório:\n");
+            alfabetica();
         }
 
     }
