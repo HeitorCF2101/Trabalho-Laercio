@@ -52,6 +52,27 @@ void menu(){
             escreverRegistro(arquivoDados, novoRegistro, 1);
         }
 
+        else if(entrada == 2){
+            system("clear");
+            printf("\nProcurar Registro:\n");
+
+            char nome[50];
+            printf("\tNome do médico: ");
+            scanf(" %50[^\n]", nome);
+
+            buscarRegistros(arquivoDados, nome);
+        }
+
+        else if(entrada == 3){
+            system("clear");
+            printf("\nAtualizar Registro:\n");
+        }
+
+        else if(entrada == 4){
+            system("clear");
+            printf("\nGerar Relatório:\n");
+        }
+
     }
 
 }

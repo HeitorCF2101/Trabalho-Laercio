@@ -57,3 +57,30 @@ int lerRegistrosIndice(const char* p_caminhoArquivo, long p_indice, Medico* p_al
     fclose(ptrArquivo);
     return 0;
 }
+
+int buscarRegistros(const char* p_arquivo, const char* p_input_buscar){
+    FILE* ptrArquivo = fopen(p_arquivo, "rb");
+    if(ptrArquivo == NULL){
+        perror("Erro ao abrir arquivo para leitura!\n");
+        return -1;
+    }
+
+    Medico medico;
+    int indice = 0;
+    while(fread(&medico, sizeof(Medico), 1, ptrArquivo) == 1){
+        if(strcmp(medico.nome, p_input_buscar) == 0){
+            printf("Registro encontrado no índice %d:\n", indice);
+            printf("CRM: %d; Nome: %s; Data de nascimento: %d/%d/%d; Especialidade: %s; Telefone: %s\n",
+                   medico.CRM, medico.nome, medico.data_nascimento.dia, medico.data_nascimento.mes,
+                   medico.data_nascimento.ano, medico.especialidade, medico.telefone);
+            fclose(ptrArquivo);
+            return indice;
+        }
+        indice++;
+    }
+
+    printf("Registro não encontrado.\n");
+    fclose(ptrArquivo);
+    return -1;
+
+}
