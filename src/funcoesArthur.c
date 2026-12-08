@@ -1,4 +1,5 @@
 #include "include/funcoesArthur.h"
+#include "include/contarRegistrosAtivos.h"
 
 #include <stdio.h>
 #include <string.h>

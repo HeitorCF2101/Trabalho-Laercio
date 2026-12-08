@@ -5,8 +5,8 @@
 
 #include "tipos.h"
 
-void Listar_especialidade(char especialidade, Medico *medicos);
+void Listar_especialidade(const char* especialidade, Medico *medicos, int registrosAtivos);
 
-void Listar_ano(int ano, Medico *medicos);
+void Listar_ano(int ano, Medico *medicos, int registrosAtivos);
 
 #endif // FUNCOESLISTAGEM_H

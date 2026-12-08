@@ -2,6 +2,8 @@
 
 #include "include/funcaoValidarData.h"
 
+#include <stdio.h>
+
 int Validar_data(int dia, int mes, int ano)
 {
     if(dia <= 0 || mes <= 0 || mes >12)
@@ -25,4 +27,6 @@ int Validar_data(int dia, int mes, int ano)
             }
         }
     }
+
+    return 0;
 }

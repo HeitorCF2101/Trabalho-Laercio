@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdio.h>
 
-void Listar_especialidade(char especialidade, Medico *medicos, int registrosAtivos)
+void Listar_especialidade(const char* especialidade, Medico *medicos, int registrosAtivos)
 {
     int i = 0;
     while(i <= registrosAtivos)
