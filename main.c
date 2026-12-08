@@ -35,15 +35,13 @@ void menu(){
             printf("\tnome completo: ");
             scanf(" %50[^\n]", novoRegistro->nome);
 
-            Data data; 
-
             printf("\tData:\n");
             printf("\t\tDia: ");
-            scanf("%d", &data.dia);
+            scanf("%d", &novoRegistro->data_nascimento.dia);
             printf("\t\tMes: ");
-            scanf("%d", &data.mes);
+            scanf("%d", &novoRegistro->data_nascimento.mes);
             printf("\t\tAno: ");
-            scanf("%d", &data.ano);
+            scanf("%d", &novoRegistro->data_nascimento.ano);
 
             printf("\tEspecialidade: ");
             scanf(" %20[^\n]", novoRegistro->especialidade);
@@ -62,18 +60,22 @@ void menu(){
             scanf(" %50[^\n]", nome);
 
             buscarRegistros(arquivoDados, nome);
+
+            scanf("%d", &entrada);
         }
 
         else if(entrada == 3){
             system("clear");
             printf("\nAtualizar Registro:\n");
             atualizarMedico();
+            scanf("%d", &entrada);
         }
 
         else if(entrada == 4){
             system("clear");
             printf("\nGerar Relatório:\n");
             alfabetica();
+            scanf("%d", &entrada);
         }
 
     }
