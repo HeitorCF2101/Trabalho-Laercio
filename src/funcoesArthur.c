@@ -1,3 +1,5 @@
+// Autor: Arthur
+
 #include "include/funcoesArthur.h"
 #include "include/contarRegistrosAtivos.h"
 

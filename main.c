@@ -6,6 +6,7 @@
 #include "include/fileFunction.h"
 #include "include/tipos.h"
 #include "include/contarRegistrosAtivos.h"
+#include "include/funcaoValidarData.h"
 #include "include/funcoesArthur.h"
 
 static const char* arquivoTestes = "dados/dadosTeste.bin";
@@ -32,16 +33,33 @@ void menu(){
 
             printf("\tCRM: ");
             scanf("%d", &novoRegistro->CRM);
-            printf("\tnome completo: ");
+            printf("\tNome completo: ");
             scanf(" %50[^\n]", novoRegistro->nome);
+
+            Data data;
 
             printf("\tData:\n");
             printf("\t\tDia: ");
-            scanf("%d", &novoRegistro->data_nascimento.dia);
+            scanf("%d", &data.dia);
             printf("\t\tMes: ");
-            scanf("%d", &novoRegistro->data_nascimento.mes);
+            scanf("%d", &data.mes);
             printf("\t\tAno: ");
-            scanf("%d", &novoRegistro->data_nascimento.ano);
+            scanf("%d", &data.ano);
+
+            if(Validar_data(data.dia, data.mes, data.ano) == 0){
+                novoRegistro->data_nascimento.dia = data.dia;
+                novoRegistro->data_nascimento.mes = data.mes;
+                novoRegistro->data_nascimento.ano = data.ano;
+            }
+            else{
+                printf("Digite uma data válida: ");
+                printf("\t\tDia: ");
+                scanf("%d", &data.dia);
+                printf("\t\tMes: ");
+                scanf("%d", &data.mes);
+                printf("\t\tAno: ");
+                scanf("%d", &data.ano);
+            }
 
             printf("\tEspecialidade: ");
             scanf(" %20[^\n]", novoRegistro->especialidade);
