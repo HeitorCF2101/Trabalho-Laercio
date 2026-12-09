@@ -4,17 +4,18 @@
 
 #include "include/fileFunction.h"
 #include "include/tipos.h"
+#include "include/contarRegistrosAtivos.h"
 
 int escreverRegistro(const char* p_caminhoArquivo, Medico* p_itens, size_t qtd){
 
-    FILE* ptrArquivo = fopen(p_caminhoArquivo, "wb");
+    FILE* ptrArquivo = fopen(p_caminhoArquivo, "ab");
 
     if(ptrArquivo == NULL){
         perror("Erro ao abrir arquivo para escrita!\n");
         return -1;
     }
 
-    size_t gravados = fwrite(p_itens, sizeof(Medico), qtd, ptrArquivo);
+    size_t gravados = fwrite(p_itens, sizeof(Medico), qtd, ptrArquivo + contarRegistrosAtivos(p_caminhoArquivo));
 
     if(gravados != qtd){
         perror("Erro ao gravar todos os medicos");
@@ -31,6 +32,7 @@ int escreverRegistro(const char* p_caminhoArquivo, Medico* p_itens, size_t qtd){
 }
 
 int buscarRegistros(const char* p_arquivo, const char* p_input_buscar){
+
     FILE* ptrArquivo = fopen(p_arquivo, "rb");
     if(ptrArquivo == NULL){
         perror("Erro ao abrir arquivo para leitura!\n");
