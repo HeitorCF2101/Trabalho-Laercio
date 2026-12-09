@@ -9,9 +9,11 @@ PLATFORM ?= $(if $(filter Windows_NT,$(OS)),windows,linux)
 ifeq ($(OS),Windows_NT)
 MKDIR = if not exist "$(@D)" mkdir "$(@D)"
 RM = del /Q /F
+COPY_DIR = xcopy /E /I /Y dados "$(@D)\dados"
 else
 MKDIR = mkdir -p "$(@D)"
 RM = rm -f
+COPY_DIR = cp -r dados "$(@D)"
 endif
 
 ifeq ($(PLATFORM),windows)
@@ -43,6 +45,7 @@ windows:
 
 $(TARGET): $(OBJECTS)
 	$(CC) $(CFLAGS) $^ -o $@
+	$(COPY_DIR)
 
 $(BIN_DIR)/$(PLATFORM)/%.o: %.c $(HEADERS)
 	$(MKDIR)
