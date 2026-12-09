@@ -8,7 +8,7 @@
 
 int escreverRegistro(const char* p_caminhoArquivo, Medico* p_itens, size_t qtd){
 
-    FILE* ptrArquivo = fopen(p_caminhoArquivo, "wb");
+    FILE* ptrArquivo = fopen(p_caminhoArquivo, "ab");
 
     if(ptrArquivo == NULL){
         perror("Erro ao abrir arquivo para escrita!\n");
